@@ -8,7 +8,7 @@ import TodoInput from "./components/TodoInput.jsx";
 import TodoList from "./components/TodoList.jsx";
 import Theme from "./components/Theme.jsx";
 import { fetchProfile } from "./profile";
-import { resetTheme, setTheme } from "./theme";
+import { getStoredTheme, resetTheme, setTheme } from "./theme";
 
 function App() {
   const [session, setSession] = useState(null);
@@ -20,7 +20,7 @@ function App() {
 
     async function loadSessionTheme(nextSession) {
       if (!nextSession) {
-        resetTheme();
+        setTheme(getStoredTheme());
         return;
       }
 

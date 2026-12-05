@@ -99,7 +99,8 @@ export function getStoredTheme() {
   if (typeof window === "undefined") return DEFAULT_THEME;
 
   try {
-    return window.localStorage.getItem("theme") || DEFAULT_THEME;
+    const theme = window.localStorage.getItem("theme");
+    return theme && themeValues[theme] ? theme : DEFAULT_THEME;
   } catch {
     return DEFAULT_THEME;
   }
@@ -145,7 +146,22 @@ export function applyTheme(themeName) {
 }
 
 export function resetTheme() {
-  setTheme(DEFAULT_THEME);
+  if (typeof window !== "undefined") {
+    try {
+      window.localStorage.removeItem("theme");
+    } catch {
+      // Ignore storage errors.
+    }
+
+    applyTheme(DEFAULT_THEME);
+    window.dispatchEvent(
+      new CustomEvent(THEME_CHANGE_EVENT, {
+        detail: { theme: DEFAULT_THEME },
+      }),
+    );
+  } else {
+    applyTheme(DEFAULT_THEME);
+  }
 }
 
 export function setTheme(themeName) {
