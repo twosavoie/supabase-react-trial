@@ -3,6 +3,8 @@ import { supabase } from "../supabaseClient";
 // import Avatar from "./Avatar";
 import PropTypes from "prop-types";
 import Theme from "./Theme.jsx";
+import { fetchProfile } from "../profile";
+import { resetTheme } from "../theme";
 
 export default function Account({ session }) {
   const [loading, setLoading] = useState(true);
@@ -23,13 +25,10 @@ export default function Account({ session }) {
     let ignore = false;
     async function getProfile() {
       setLoading(true);
-      const { user } = session;
-
-      const { data, error } = await supabase
-        .from("profiles")
-        .select(`username, motivation, theme, avatar_url`)
-        .eq("id", user.id)
-        .single();
+      const { data, error } = await fetchProfile(
+        session,
+        "username, motivation, theme, avatar_url",
+      );
 
       if (!ignore) {
         if (error) {
@@ -126,7 +125,10 @@ export default function Account({ session }) {
           <button
             className="button block"
             type="button"
-            onClick={() => supabase.auth.signOut()}
+            onClick={async () => {
+              resetTheme();
+              await supabase.auth.signOut();
+            }}
           >
             Sign Out
           </button>

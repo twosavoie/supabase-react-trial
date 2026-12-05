@@ -6,7 +6,8 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import TodoInput from "./components/TodoInput.jsx";
 import TodoList from "./components/TodoList.jsx";
-import Theme from "./components/Theme.jsx";
+import { fetchProfile } from "./profile";
+import { applyTheme, resetTheme } from "./theme";
 
 function App() {
   const [session, setSession] = useState(null);
@@ -14,13 +15,44 @@ function App() {
   const [todos, setTodos] = useState([]);
   console.log("Todos in App.jsx:", todos);
   useEffect(() => {
+    let ignore = false;
+
+    async function loadSessionTheme(nextSession) {
+      if (!nextSession) {
+        resetTheme();
+        return;
+      }
+
+      const { data, error } = await fetchProfile(nextSession, "theme");
+      if (!ignore) {
+        if (error) {
+          console.warn(error);
+        } else {
+          applyTheme(data?.theme || "light-dark");
+        }
+      }
+    }
+
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
+      loadSessionTheme(session);
     });
 
-    supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session);
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      setSession(nextSession);
+      if (event === "SIGNED_OUT") {
+        resetTheme();
+      } else {
+        loadSessionTheme(nextSession);
+      }
     });
+
+    return () => {
+      ignore = true;
+      subscription.unsubscribe();
+    };
   }, []);
 
   const fetchTodos = useCallback(async () => {
@@ -84,10 +116,6 @@ function App() {
             fetchTodos={fetchTodos}
             session={session}
           />
-          {/* TODO: Remove theme from main App component but still load the current theme for the user https://claude.ai/share/4055a008-0373-429f-998e-e2c0fc85f626 */}
-          <form className="theme-form">
-            <Theme session={session} />
-          </form>
           <Footer key={session.user.id} session={session} />
         </div>
       )}
