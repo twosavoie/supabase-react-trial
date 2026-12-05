@@ -6,8 +6,9 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import TodoInput from "./components/TodoInput.jsx";
 import TodoList from "./components/TodoList.jsx";
+import Theme from "./components/Theme.jsx";
 import { fetchProfile } from "./profile";
-import { applyTheme, resetTheme } from "./theme";
+import { resetTheme, setTheme } from "./theme";
 
 function App() {
   const [session, setSession] = useState(null);
@@ -28,7 +29,7 @@ function App() {
         if (error) {
           console.warn(error);
         } else {
-          applyTheme(data?.theme || "light-dark");
+          setTheme(data?.theme || "light-dark");
         }
       }
     }
@@ -116,6 +117,9 @@ function App() {
             fetchTodos={fetchTodos}
             session={session}
           />
+          <form className="theme-form">
+            <Theme session={session} />
+          </form>
           <Footer key={session.user.id} session={session} />
         </div>
       )}

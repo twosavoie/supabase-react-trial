@@ -3,9 +3,9 @@ import PropTypes from "prop-types";
 import { supabase } from "../supabaseClient";
 import { fetchProfile } from "../profile";
 import {
-  applyTheme,
   getStoredTheme,
-  persistTheme,
+  setTheme,
+  THEME_CHANGE_EVENT,
 } from "../theme";
 
 export default function Theme({ session }) {
@@ -23,8 +23,7 @@ export default function Theme({ session }) {
         if (error) {
           console.warn(error);
         } else if (data?.theme) {
-          setSelectedTheme(data.theme);
-          persistTheme(data.theme);
+          setTheme(data.theme);
         }
       }
     }
@@ -37,16 +36,20 @@ export default function Theme({ session }) {
   }, [session]);
 
   useEffect(() => {
-    persistTheme(selectedTheme);
-    applyTheme(selectedTheme);
-  }, [selectedTheme]);
+    function handleThemeChange(event) {
+      setSelectedTheme(event.detail.theme);
+    }
+
+    window.addEventListener(THEME_CHANGE_EVENT, handleThemeChange);
+    return () => {
+      window.removeEventListener(THEME_CHANGE_EVENT, handleThemeChange);
+    };
+  }, []);
 
   async function updateProfile(theme) {
     if (!session?.user?.id) return;
 
-    setSelectedTheme(theme);
-    persistTheme(theme);
-    applyTheme(theme);
+    setTheme(theme);
 
     const { error } = await supabase.from("profiles").upsert({
       id: session.user.id,

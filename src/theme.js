@@ -1,4 +1,5 @@
 export const DEFAULT_THEME = "light-dark";
+export const THEME_CHANGE_EVENT = "pebli-theme-change";
 
 const themeValues = {
   "light-dark": {
@@ -144,6 +145,17 @@ export function applyTheme(themeName) {
 }
 
 export function resetTheme() {
-  persistTheme(DEFAULT_THEME);
-  applyTheme(DEFAULT_THEME);
+  setTheme(DEFAULT_THEME);
+}
+
+export function setTheme(themeName) {
+  const theme = themeValues[themeName] ? themeName : DEFAULT_THEME;
+  persistTheme(theme);
+  applyTheme(theme);
+
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(
+      new CustomEvent(THEME_CHANGE_EVENT, { detail: { theme } }),
+    );
+  }
 }
