@@ -8,10 +8,11 @@ import TodoInput from "./components/TodoInput.jsx";
 import TodoList from "./components/TodoList.jsx";
 import Theme from "./components/Theme.jsx";
 import { fetchProfile } from "./profile";
-import { getStoredTheme, resetTheme, setTheme } from "./theme";
+import { applyTheme, DEFAULT_THEME, resetTheme, setTheme } from "./theme";
+import PropTypes from "prop-types";
 
-function App() {
-  const [session, setSession] = useState(null);
+function App({ initialSession }) {
+  const [session, setSession] = useState(initialSession);
   console.log("Session in App.jsx:", session);
   const [todos, setTodos] = useState([]);
   console.log("Todos in App.jsx:", todos);
@@ -20,7 +21,7 @@ function App() {
 
     async function loadSessionTheme(nextSession) {
       if (!nextSession) {
-        setTheme(getStoredTheme());
+        applyTheme(DEFAULT_THEME);
         return;
       }
 
@@ -29,15 +30,10 @@ function App() {
         if (error) {
           console.warn(error);
         } else {
-          setTheme(data?.theme || "light-dark");
+          setTheme(data?.theme || DEFAULT_THEME);
         }
       }
     }
-
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      loadSessionTheme(session);
-    });
 
     const {
       data: { subscription },
@@ -126,5 +122,9 @@ function App() {
     </div>
   );
 }
+
+App.propTypes = {
+  initialSession: PropTypes.object,
+};
 
 export default App;
