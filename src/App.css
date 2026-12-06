@@ -155,7 +155,10 @@ header p {
 
 /* ? Safari on iOS doesn't respect the width of the date input, so this is a hack to make it look better. Need to test on other browsers. Currently takes up the 20px of padding on the right. The screen is approx 291px wide. 20/291 = 6.9%. New wider phones are a bit different so testing widths */
 #defer-date {
+  /* ? */
   width: 91%;
+  width: 96%;
+  width: 100%;
 }
 
 .defer-input-label input[type="checkbox"],
@@ -194,6 +197,7 @@ header p {
   width: 95%;
 }
 
+/* ? I think there's a specificity issue with this width. There's also a rule using #defer-date above. */
 .edit-defer-date-input-label input {
   width: 100%;
 }
