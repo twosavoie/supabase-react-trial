@@ -156,6 +156,7 @@ header p {
 /* ? Safari on iOS doesn't respect the width of the date input, so this is a hack to make it look better. Need to test on other browsers. Currently takes up the 20px of padding on the right. The screen is approx 291px wide. 20/291 = 6.9%. New wider phones are a bit different so testing widths */
 #defer-date {
   width: 91%;
+  width: 96%;
 }
 
 .defer-input-label input[type="checkbox"],
@@ -1043,26 +1044,26 @@ button.otp-button:hover {
   background-color: var(--radio-color);
 }
 
-.theme-color-picker__colors input[type="radio"]#light-dark {
+.theme-color-picker__colors input[type="radio"][value="light-dark"] {
   --radio-color: #666363;
 }
 
-.theme-color-picker__colors input[type="radio"]#light {
+.theme-color-picker__colors input[type="radio"][value="light"] {
   --radio-color: #bce4f9;
 }
 
-.theme-color-picker__colors input[type="radio"]#pink {
+.theme-color-picker__colors input[type="radio"][value="pink"] {
   --radio-color: hsl(310 50% 90%);
 }
 
-.theme-color-picker__colors input[type="radio"]#blue {
+.theme-color-picker__colors input[type="radio"][value="blue"] {
   --radio-color: #e3a221;
 }
 
-.theme-color-picker__colors input[type="radio"]#green {
+.theme-color-picker__colors input[type="radio"][value="green"] {
   --radio-color: #90ed8a;
 }
 
-.theme-color-picker__colors input[type="radio"]#dark {
+.theme-color-picker__colors input[type="radio"][value="dark"] {
   --radio-color: hsl(248, 40%, 41%);
 }

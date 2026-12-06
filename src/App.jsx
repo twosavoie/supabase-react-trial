@@ -1,6 +1,7 @@
 import "./App.css";
 import { useState, useEffect, useCallback } from "react";
 import { supabase } from "./supabaseClient";
+import ThemeProvider from "./ThemeProvider";
 import Auth from "./Auth";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -10,17 +11,20 @@ import Theme from "./components/Theme.jsx";
 
 function App() {
   const [session, setSession] = useState(null);
-  console.log("Session in App.jsx:", session);
   const [todos, setTodos] = useState([]);
-  console.log("Todos in App.jsx:", todos);
+
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
     });
 
-    supabase.auth.onAuthStateChange((_event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
     });
+
+    return () => subscription.unsubscribe();
   }, []);
 
   const fetchTodos = useCallback(async () => {
@@ -62,36 +66,33 @@ function App() {
   }, [session]); // Only re-create if session changes
 
   return (
-    <div className="container">
-      {!session ? (
-        <Auth />
-      ) : (
-        <div className="app-ui">
-          {/* <Header key={session.user.id} session={session} /> */}
-          <Header />
-          {/* <p>
-            Welcome, {session.user.email}!
-          </p> */}
-          <TodoInput
-            session={session}
-            todos={todos}
-            setTodos={setTodos}
-            fetchTodos={fetchTodos}
-          />
-          <TodoList
-            todos={todos}
-            setTodos={setTodos}
-            fetchTodos={fetchTodos}
-            session={session}
-          />
-          {/* TODO: Remove theme from main App component but still load the current theme for the user https://claude.ai/share/4055a008-0373-429f-998e-e2c0fc85f626 */}
-          <form className="theme-form">
-            <Theme session={session} />
-          </form>
-          <Footer key={session.user.id} session={session} />
-        </div>
-      )}
-    </div>
+    <ThemeProvider session={session}>
+      <div className="container">
+        {!session ? (
+          <Auth />
+        ) : (
+          <div className="app-ui">
+            <Header />
+            <TodoInput
+              session={session}
+              todos={todos}
+              setTodos={setTodos}
+              fetchTodos={fetchTodos}
+            />
+            <TodoList
+              todos={todos}
+              setTodos={setTodos}
+              fetchTodos={fetchTodos}
+              session={session}
+            />
+            <form className="theme-form">
+              <Theme />
+            </form>
+            <Footer key={session.user.id} session={session} />
+          </div>
+        )}
+      </div>
+    </ThemeProvider>
   );
 }
 

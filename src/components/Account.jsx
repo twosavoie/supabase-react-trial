@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { supabase } from "../supabaseClient";
+import { getProfile, saveProfile } from "../profileService";
 // import Avatar from "./Avatar";
 import PropTypes from "prop-types";
 import Theme from "./Theme.jsx";
@@ -8,28 +9,18 @@ export default function Account({ session }) {
   const [loading, setLoading] = useState(true);
   const [username, setUsername] = useState(null);
   const [motivation, setMotivation] = useState(null);
-  console.log("Motivation in Account.jsx:", motivation);
-  console.log("Account session in Account.jsx:", session);
-  console.log("Username in Account.jsx:", username);
-  console.log("Email in Account.jsx:", session.user.email);
-  // const [theme, setTheme] = useState(() => getStoredTheme());
   // const [avatar_url, setAvatarUrl] = useState(null);
-
-  Account.propTypes = {
-    session: PropTypes.object.isRequired,
-  };
 
   useEffect(() => {
     let ignore = false;
-    async function getProfile() {
-      setLoading(true);
-      const { user } = session;
 
-      const { data, error } = await supabase
-        .from("profiles")
-        .select(`username, motivation, theme, avatar_url`)
-        .eq("id", user.id)
-        .single();
+    async function loadProfile() {
+      setLoading(true);
+
+      const { data, error } = await getProfile(
+        session.user.id,
+        "username, motivation, avatar_url",
+      );
 
       if (!ignore) {
         if (error) {
@@ -39,12 +30,11 @@ export default function Account({ session }) {
           setMotivation(data.motivation);
           // setAvatarUrl(data.avatar_url);
         }
+        setLoading(false);
       }
-
-      setLoading(false);
     }
 
-    getProfile();
+    loadProfile();
 
     return () => {
       ignore = true;
@@ -53,20 +43,13 @@ export default function Account({ session }) {
 
   async function updateProfile(event, avatarUrl) {
     event.preventDefault();
-
     setLoading(true);
-    const { user } = session;
 
-    const updates = {
-      id: user.id,
+    const { error } = await saveProfile(session.user.id, {
       username,
       motivation,
-      // theme,
       avatar_url: avatarUrl,
-      updated_at: new Date(),
-    };
-
-    const { error } = await supabase.from("profiles").upsert(updates);
+    });
 
     if (error) {
       alert(error.message);
@@ -95,7 +78,7 @@ export default function Account({ session }) {
             onChange={(e) => setUsername(e.target.value)}
           />
         </div>
-        <div className="account-form-widget-elements">
+        {/* <div className="account-form-widget-elements">
           <label htmlFor="motivation">My motivational message</label>
           <input
             id="motivation"
@@ -104,8 +87,8 @@ export default function Account({ session }) {
             maxLength="100"
             onChange={(e) => setMotivation(e.target.value)}
           />
-        </div>
-        <Theme session={session} />
+        </div> */}
+        <Theme />
         {/* <Avatar
           url={avatar_url}
           size={150}
@@ -122,7 +105,6 @@ export default function Account({ session }) {
           >
             {loading ? "Loading ..." : "Update Your Account"}
           </button>
-          {/* * adding button here */}
           <button
             className="button block"
             type="button"
@@ -135,3 +117,7 @@ export default function Account({ session }) {
     </div>
   );
 }
+
+Account.propTypes = {
+  session: PropTypes.object.isRequired,
+};
