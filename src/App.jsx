@@ -10,21 +10,32 @@ import TodoList from "./components/TodoList.jsx";
 import Theme from "./components/Theme.jsx";
 
 function App() {
-  const [session, setSession] = useState(null);
+  const [session, setSession] = useState(undefined);
   const [todos, setTodos] = useState([]);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
+    let ignore = false;
+
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (ignore) return;
+      if (error) {
+        console.error("Error restoring session:", error);
+        setSession(null);
+        return;
+      }
+      setSession(data.session);
     });
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session);
+      if (!ignore) setSession(session);
     });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      ignore = true;
+      subscription.unsubscribe();
+    };
   }, []);
 
   const fetchTodos = useCallback(async () => {
@@ -64,6 +75,14 @@ function App() {
     );
     setTodos(data.map((item) => updatedTodosById.get(item.id) ?? item));
   }, [session]); // Only re-create if session changes
+
+  if (session === undefined) {
+    return (
+      <div className="container" aria-busy="true">
+        <p role="status">Loading...</p>
+      </div>
+    );
+  }
 
   return (
     <ThemeProvider session={session}>
