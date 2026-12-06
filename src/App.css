@@ -315,6 +315,8 @@ h2.completed-todos-header {
   border: none;
   padding: 0.5rem 0;
   text-transform: initial;
+  /* ? */
+  width: 100%;
 }
 
 .todo_items_left input[type="checkbox"] {
