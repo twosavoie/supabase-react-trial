@@ -1063,7 +1063,7 @@ button.otp-button:hover {
   --radio-color: #666363;
 }
 
-.theme-color-picker__colors input[type="radio"][value="light"] {
+.theme-color-picker__colors input[type="radio"][value="blue"] {
   --radio-color: #bce4f9;
 }
 
@@ -1071,7 +1071,7 @@ button.otp-button:hover {
   --radio-color: hsl(310 50% 90%);
 }
 
-.theme-color-picker__colors input[type="radio"][value="blue"] {
+.theme-color-picker__colors input[type="radio"][value="neutral"] {
   --radio-color: #e3a221;
 }
 

@@ -1,8 +1,8 @@
 export const THEME_LABELS = {
   "light-dark": "Light-Dark",
-  light: "Light",
-  pink: "Pink",
   blue: "Blue",
+  pink: "Pink",
+  neutral: "Neutral",
   green: "Green",
   dark: "Dark",
 };
@@ -46,7 +46,7 @@ export const themeValues = {
     "--accent-color-3": "light-dark(#09415e, #333)",
   },
 
-  light: {
+  blue: {
     "color-scheme": "light",
     "--bg-color-1": "#ffffff",
     "--bg-color-2": "#ffffff",
@@ -79,7 +79,7 @@ export const themeValues = {
   },
 
   // TODO: Update names for themes
-  blue: {
+  neutral: {
     "color-scheme": "light",
     "--bg-color-1": "#ffffff",
     "--bg-color-2": "#ffffff",
