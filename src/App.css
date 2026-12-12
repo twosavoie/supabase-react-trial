@@ -86,6 +86,19 @@ ul {
   opacity: 0.6;
 }
 
+/* * Loading screen */
+
+.loading-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--background-color);
+  font-family: var(--display-font-family);
+  font-size: 8rem;
+}
+
 /* * Header */
 
 header {

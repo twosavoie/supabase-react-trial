@@ -78,8 +78,8 @@ function App() {
 
   if (session === undefined) {
     return (
-      <div className="container" aria-busy="true">
-        <p role="status">Loading...</p>
+      <div className="container loading-screen" aria-busy="true">
+        <p role="status">Pebli</p>
       </div>
     );
   }
