@@ -43,7 +43,7 @@ export default function Footer({ session }) {
             toggleDialog();
           }}
         >
-          About Pebli
+          About <span className="app-title">Pebli</span>
         </button>
         <Dialog toggleDialog={toggleDialog} ref={dialogRef}>
           {dialogContent}

@@ -2,11 +2,15 @@
 export default function About() {
   return (
     <div className="about-container">
-      <h1>Pebli is a new approach to habit tracking</h1>
+      <h1>
+        <span className="app-title">Pebli</span> is a new approach to habit
+        tracking
+      </h1>
       <p>
         Designed for busy adults who need a habit tracker that can keep up with
-        their lives. Pebli doesn't overwhelm you with the pressure to be
-        perfect. Because being perfect is just <i>not</i> a sustainable goal.
+        their lives. <span className="app-title">Pebli</span> doesn't overwhelm
+        you with the pressure to be perfect. Because being perfect is just{" "}
+        <i>not</i> a sustainable goal.
       </p>
 
       {/* <h2>Use Pebli to set and track your goals on your schedule:</h2>
@@ -30,7 +34,9 @@ export default function About() {
         </li>
         <li>Edit the goal to update its details or progress.</li>
       </ul> */}
-      <h2>Why Pebli is Different</h2>
+      <h2>
+        Why <span className="app-title">Pebli</span> is Different
+      </h2>
       <p>
         Streak tracking apps and static to-do lists never worked for me. I felt
         like I had to define my goals to accommodate their limitations.
@@ -45,13 +51,15 @@ export default function About() {
         without any way to plan for future tasks.
       </p>
       <p>
-        Pebli focuses on flexibility, awareness, and realistic goal tracking:
+        <span className="app-title">Pebli</span> focuses on flexibility,
+        awareness, and realistic goal tracking:
       </p>
       <p className="about-section-item">
         <b>Flexible Scheduling </b>
         <br />
         Set a timeframe to complete your goal that works for you. Set the number
-        of times you want to complete a task over what time period and Pebli
+        of times you want to complete a task over what time period and{" "}
+        <span className="app-title">Pebli </span>
         will help you track it.
       </p>
       <p className="about-section-item">
@@ -64,50 +72,60 @@ export default function About() {
         <b>Goal Tracking </b>
         <br />
         Set a goal for how many times you want to complete the task and track
-        your progress. Pebli will help you stay on top of it.
+        your progress. <span className="app-title">Pebli</span> will help you
+        stay on top of it.
       </p>
       <p className="about-section-item">
         <b>Goal Date </b>
         <br />
-        If life gets in the way and you miss your goal date, Pebli fades the
-        date and simply moves on. No guilt. No nagging. Then, when you do reach
-        your goal, Pebli will celebrate with you 🙂.
+        If life gets in the way and you miss your goal date,{" "}
+        <span className="app-title">Pebli</span> fades the date and simply moves
+        on. No guilt. No nagging. Then, when you do reach your goal,{" "}
+        <span className="app-title">Pebli</span> will celebrate with you 🙂.
       </p>
       <p className="about-section-item">
         <b>Streak Tracking </b>
         <br />
-        If streak tracking is your thing, Pebli will also work for you. Just set
-        the goal and days-to-complete to the same number.
+        If streak tracking is your thing,{" "}
+        <span className="app-title">Pebli</span> will also work for you. Just
+        set the goal and days-to-complete to the same number.
       </p>
       <p className="about-section-item">
         <b>Todo List </b>
         <br />
-        At its core, Pebli is a simple to-do list. You know what to do!
+        At its core, <span className="app-title">Pebli</span> is a simple to-do
+        list. You know what to do!
       </p>
       <p className="about-section-item">
         <b>Planning for your future</b>
         <br />
-        Pebli also allows you to set a goal for the future. If you are not ready
-        to add an item to your active list yet, add it to the Waiting list
-        instead. If you set a date, the item will automatically move to the
-        Active list when the date is reached.
+        <span className="app-title">Pebli</span> also allows you to set a goal
+        for the future. If you are not ready to add an item to your active list
+        yet, add it to the Waiting list instead. If you set a date, the item
+        will automatically move to the Active list when the date is reached.
       </p>
       {/* </div> */}
-      <h2>Why the Name Pebli?</h2>
+      <h2>
+        Why the Name <span className="app-title">Pebli</span>?
+      </h2>
       <p>
         When I was little, I loved collecting small found objects like pretty
         pebbles and shells. Each one felt like a tiny treasure.
       </p>
       <p>
-        Pebli is a symbol of the idea that every small action you take is like
-        gathering a pebble you add to your life’s path. I believe that progress
-        is more important than perfection and that progress isn’t achieved in
-        one big, dramatic moment. Instead, one by one, each tiny treasure you
-        collect comes together to form something beautiful and meaningful. Pebli
-        helps you notice and celebrate your small wins — because they’re what
-        move you forward.
+        <span className="app-title">Pebli</span> is a symbol of the idea that
+        every small action you take is like gathering a pebble you add to your
+        life’s path. I believe that progress is more important than perfection
+        and that progress isn’t achieved in one big, dramatic moment. Instead,
+        one by one, each tiny treasure you collect comes together to form
+        something beautiful and meaningful.{" "}
+        <span className="app-title">Pebli</span> helps you notice and celebrate
+        your small wins — because they’re what move you forward.
       </p>
-      <p>Small steps matter. Pebli can help you keep track of them.</p>
+      <p>
+        Small steps matter. <span className="app-title">Pebli</span> can help
+        you keep track of them.
+      </p>
     </div>
   );
 }

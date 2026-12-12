@@ -49,16 +49,16 @@ export default function Auth() {
     <div className="row flex flex-center auth-container">
       <div className="col-6 form-widget">
         <h1 className="header">Pebli</h1>
-        <p className="description">
+        {/* <p className="description">
           Enter your email to receive a one-time code (OTP)
-        </p>
+        </p> */}
         {message && <div className="success-message">{message}</div>}
         {error && <div className="error-message">{error}</div>}
         {step === 1 ? (
           <form className="form-widget" onSubmit={handleSendOtp}>
             <div className="sign-in-input">
               <label htmlFor="email" className="auth-email-input-label">
-                Enter your email:
+                Enter your email to receive a one-time code (OTP):
                 <input
                   className="inputField"
                   id="email"
@@ -101,6 +101,38 @@ export default function Auth() {
             </div>
           </form>
         )}
+      </div>
+      <div className="about-container">
+        <h2>
+          <span className="app-title">Pebli</span> helps you stay organized and
+          focused on what matters most using a new approach to tracking your
+          habits and to-do lists
+        </h2>
+        <ul>
+          {/* <li>Manage your tasks efficiently</li> */}
+          {/* <li>Track your habits effortlessly</li> */}
+          {/* <li>Stay on top of your goals</li> */}
+          <li>
+            Easily manage your tasks, track your habits, and stay on top of your
+            goals, all in one place
+          </li>
+          <li>
+            Focus on progress over perfection by setting achievable goals to be
+            completed at your own pace
+          </li>
+          <li>
+            <span className="app-title">Pebli</span> adapts to your schedule and
+            unique workflow to help you build sustainable habits
+          </li>
+        </ul>
+        {/* <p>
+          With Pebli, you can easily manage your tasks, track your habits, and
+          stay on top of your goals, all in one place.
+        </p>
+        <p>
+          And Pebli emphasizes progress over perfection, adapting to your
+          schedule and unique workflow to help you build sustainable habits.
+        </p> */}
       </div>
     </div>
   );
