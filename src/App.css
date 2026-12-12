@@ -660,13 +660,15 @@ button.otp-button:hover {
 }
 
 .auth-container .about-container {
-  margin-top: 20px;
-  width: 70%;
+  margin: 50px auto;
+  width: 80%;
+
 }
 
-.auth-container .about-container ul {
-  line-height: 2;
-  font-size: 1.1rem;
+.auth-container .about-container li {
+  /* line-height: 2; */
+  padding-bottom: 1.5rem;
+  /* font-size: 1.1rem; */
 }
 
 .success-message {

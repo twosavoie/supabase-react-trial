@@ -98,6 +98,7 @@ function App() {
               setTodos={setTodos}
               fetchTodos={fetchTodos}
             />
+            {/* TODO: Add motivation here             */}
             <TodoList
               todos={todos}
               setTodos={setTodos}
