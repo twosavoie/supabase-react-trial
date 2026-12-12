@@ -104,10 +104,14 @@ export default function Auth() {
       </div>
       <div className="about-container">
         <h2>
-          <span className="app-title">Pebli</span> helps you stay organized and
-          focused on what matters most using a new approach to tracking your
-          habits and to-do lists
+          <span className="app-title">Pebli</span> is a new approach to
+          productivity apps
         </h2>
+        <p>
+          <span className="app-title">Pebli</span> helps you stay focused on
+          what matters when tracking your habits and creating your
+          <span className="no-break"> to-do lists</span>
+        </p>
         <ul>
           {/* <li>Manage your tasks efficiently</li> */}
           {/* <li>Track your habits effortlessly</li> */}

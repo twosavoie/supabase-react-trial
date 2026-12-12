@@ -48,6 +48,9 @@ body {
   scroll-behavior: smooth;
   /* * Changes the color of the cursor to the accent color */
   caret-color: var(--accent-color-1);
+  /* ? Text wrapping for better readability */
+  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 /* * Grid */
@@ -88,6 +91,10 @@ ul {
 
 span.app-title {
   font-family: var(--display-font-family);
+}
+
+span.no-break {
+  white-space: nowrap;
 }
 
 /* * Loading screen */
@@ -662,7 +669,9 @@ button.otp-button:hover {
 .auth-container .about-container {
   margin: 50px auto;
   width: 80%;
-
+  /* * Added to global styles */
+  /* text-wrap: balance;
+  text-wrap: pretty; */
 }
 
 .auth-container .about-container li {

@@ -38,8 +38,9 @@ export default function About() {
         Why <span className="app-title">Pebli</span> is Different
       </h2>
       <p>
-        Streak tracking apps and static to-do lists never worked for me. I felt
-        like I had to define my goals to accommodate their limitations.
+        Streak tracking apps and static{" "}
+        <span className="no-break">to-do lists</span> never worked for me. I
+        felt like I had to define my goals to accommodate their limitations.
       </p>
       {/* <div className="about-section-item-container"> */}
       <p>
@@ -47,8 +48,9 @@ export default function About() {
         maintain perfect consistency <i>every single day!</i>
       </p>
       <p>
-        And most to-do apps are divided into “to-do” and “completed” lists
-        without any way to plan for future tasks.
+        And most <span className="no-break">to-do</span> apps are divided into{" "}
+        <span className="no-break">“to-do”</span> and “completed” lists without
+        any way to plan for future tasks.
       </p>
       <p>
         <span className="app-title">Pebli</span> focuses on flexibility,
@@ -93,8 +95,8 @@ export default function About() {
       <p className="about-section-item">
         <b>Todo List </b>
         <br />
-        At its core, <span className="app-title">Pebli</span> is a simple to-do
-        list. You know what to do!
+        At its core, <span className="app-title">Pebli</span> is a simple{" "}
+        <span className="no-break">to-do</span> list. You know what to do!
       </p>
       <p className="about-section-item">
         <b>Planning for your future</b>
