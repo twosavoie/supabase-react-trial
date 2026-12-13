@@ -58,7 +58,7 @@ export default function Auth() {
           <form className="form-widget" onSubmit={handleSendOtp}>
             <div className="sign-in-input">
               <label htmlFor="email" className="auth-email-input-label">
-                Enter your email to receive a one-time code (OTP):
+                Enter your email to receive a one-time code:
                 <input
                   className="inputField"
                   id="email"
@@ -109,7 +109,7 @@ export default function Auth() {
         </h2>
         <p>
           <span className="app-title">Pebli</span> helps you stay focused on
-          what matters when tracking your habits and creating your
+          what matters to <i>you</i> when tracking habits and creating
           <span className="no-break"> to-do lists</span>
         </p>
         <ul>
@@ -121,12 +121,13 @@ export default function Auth() {
             goals, all in one place
           </li>
           <li>
-            Focus on progress over perfection by setting achievable goals to be
-            completed at your own pace
+            Focus on making progress over struggling for perfection by setting
+            achievable goals you complete at your own pace
           </li>
           <li>
             <span className="app-title">Pebli</span> adapts to your schedule and
-            unique workflow to help you build sustainable habits
+            unique workflow to help you build sustainable habits and get things
+            done
           </li>
         </ul>
         {/* <p>

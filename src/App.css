@@ -546,7 +546,7 @@ button.primary,
   width: 100%;
   text-align: center;
   font-family: var(--display-font-family);
-  margin-bottom: 30px;
+  /* margin-bottom: 10px; */
   font-size: 3rem;
 }
 
@@ -613,19 +613,19 @@ button.primary,
 /* * Authorization Form Styles */
 /* * Authorization form - see also 1000px media query */
 
+/* * Styles for background-image and color in the html, body declaration. Uses the css variables for the default light-dark theme. Can be overridden for the auth container. If I want a light-dark theme for the auth page, I could remove the specific color styles here and the color theme would be based on the user's preference. I believe this is a change since moving the themes to their own file. */
 body:has(div.auth-container) {
-  background-image: linear-gradient(45deg, #1b163a, #090918);
-  color: #f2e4e6;
-  /* background-color: #f2e4e6;
-  color: #0c0828; */
+  background-image: none;
+  background: light-dark(#fff3fd, #343A40);
+  color: light-dark(#36454f, #D8DEE9);
   padding-top: 50px;
 }
 
 .auth-container input {
-  background-color: #0c0828;
-  color: #f2e4e6;
-  /* background-color: #f2e4e6;
-  color: #0c0828; */
+  /* background-color: #0c0828; */
+  background-color: light-dark(#FFFFFF, #2b3035);
+  /* color: #f2e4e6; */
+  color: light-dark(#36454f, #D8DEE9);
   padding: 10px;
   border-radius: 5px;
   border: 1px solid #ccc;
@@ -633,8 +633,9 @@ body:has(div.auth-container) {
 }
 
 .auth-container input::placeholder {
-  color: #f2e4e6;
+  /* color: #f2e4e6; */
   /* color: #686263; */
+  color: light-dark(#36454f, #D8DEE9);
   opacity: 1;
 }
 
@@ -645,10 +646,10 @@ body:has(div.auth-container) {
 button.auth-button,
 button.otp-button {
   /* background-color: #f493a4; */
-  background-color: #0c0828;
-  color: #f2e4e6;
-  /* background-color: #f2e4e6;
-  color: #0c0828; */
+  /* background-color: #0c0828; */
+  background-color: light-dark(#FFFFFF, #2b3035);
+  /* color: #f2e4e6; */
+  color: light-dark(#36454f, #D8DEE9);
   cursor: pointer;
   padding: 10px 20px;
   border-radius: 5px;
@@ -659,8 +660,10 @@ button.otp-button {
 button.auth-button:hover,
 button.otp-button:hover {
   /* background-color: #f2e4e6; */
-  background-color: #0c0828;
-  color: #f493a4;
+  /* background-color: #0c0828; */
+  background-color: light-dark(#FFFFFF, #2b3035);
+  /* color: #f493a4; */
+  color: light-dark(#1780c6, #9ad0f3);
   /* background-color: #f493a4; */
   /* background-color: #f2e4e6; */
   /* color: #0c0828; */
@@ -668,7 +671,7 @@ button.otp-button:hover {
 
 .auth-container .about-container {
   margin: 50px auto;
-  width: 80%;
+  width: 90%;
   /* * Added to global styles */
   /* text-wrap: balance;
   text-wrap: pretty; */
@@ -705,6 +708,10 @@ button.otp-button:hover {
 .sign-in-input input {
   margin: 10px 0 10px 0;
   padding: .75rem 1rem;
+}
+
+.sign-in-button {
+  width: 90%;
 }
 
 .sign-in-button button {

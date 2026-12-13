@@ -37,6 +37,8 @@ export const themeValues = {
     "--bg-color-4": "light-dark(#f2fafe, #0c0828)",
     "--my-gradient":
       "linear-gradient(light-dark(#63bff005, hsl(248deg 45% 16%)), light-dark(#63bff040, hsl(240, 44%, 6%)))",
+    // "--my-gradient":
+    //   "linear-gradient(light-dark(#63bff005, hsl(248deg 45% 16%)), light-dark(#343A40, #0B0B13))",
     "--text-color": "light-dark(#07124d, #f2e4e6)",
     "--text-color-disabled": "light-dark(#999999, #bbbbbb)",
     "--text-color-placeholder": "light-dark(#999999, #bbbbbb)",
