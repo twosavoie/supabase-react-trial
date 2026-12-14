@@ -43,7 +43,7 @@ export const themeValues = {
     "--accent-color-1": "light-dark(#bbcae8, #9ad0f3)",
     "--accent-color-2": "light-dark(#243c6d, #9ad0f3)",
     "--accent-color-2-hover": "light-dark(#162441, #75bceb)",
-    "--accent-color-3": "light-dark(#ccd7ee, #9ad0f3)",
+    "--accent-color-3": "light-dark(#cad6ed, #9ad0f3)",
   },
 
   blue: {
