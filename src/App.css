@@ -619,6 +619,9 @@ body:has(div.auth-container) {
   background: light-dark(#fff3fd, #343A40);
   color: light-dark(#36454f, #D8DEE9);
   padding-top: 50px;
+  caret-color: light-dark(#1780c6, #9ad0f3);
+  ;
+
 }
 
 .auth-container input {
@@ -629,7 +632,18 @@ body:has(div.auth-container) {
   padding: 10px;
   border-radius: 5px;
   border: 1px solid #ccc;
+  border-color: light-dark(#ccc, #9ad0f3);
   margin-top: 10px;
+}
+
+.auth-container input:hover {
+  outline: none;
+  border-color: light-dark(#1780c6, #9ad0f3);
+}
+
+.auth-container input:focus {
+  outline: none;
+  border-color: light-dark(#1780c6, #9ad0f3);
 }
 
 .auth-container input::placeholder {
@@ -654,6 +668,7 @@ button.otp-button {
   padding: 10px 20px;
   border-radius: 5px;
   border: 1px solid #ccc;
+  border-color: light-dark(#ccc, #9ad0f3);
   margin-top: 10px;
 }
 
@@ -664,9 +679,16 @@ button.otp-button:hover {
   background-color: light-dark(#FFFFFF, #2b3035);
   /* color: #f493a4; */
   color: light-dark(#1780c6, #9ad0f3);
+  border-color: light-dark(#1780c6, #9ad0f3);
   /* background-color: #f493a4; */
   /* background-color: #f2e4e6; */
   /* color: #0c0828; */
+}
+
+button.auth-button:focus,
+button.otp-button:focus {
+  outline: none;
+  border-color: light-dark(#1780c6, #9ad0f3);
 }
 
 .auth-container .about-container {
