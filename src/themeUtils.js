@@ -31,21 +31,22 @@ export function persistTheme(theme) {
 export const themeValues = {
   "light-dark": {
     "color-scheme": "light dark",
-    "--bg-color-1": "light-dark(#ffffff, #15122f)",
-    "--bg-color-2": "light-dark(#ffffff, #0c0828)",
-    "--bg-color-3": "light-dark(#bce4f9, #0c0828)",
-    "--bg-color-4": "light-dark(#f2fafe, #0c0828)",
-    "--my-gradient":
-      "linear-gradient(light-dark(#63bff005, hsl(248deg 45% 16%)), light-dark(#63bff040, hsl(240, 44%, 6%)))",
+    "--bg-color-1": "light-dark(#ffffff, #2b3035)",
+    "--bg-color-2": "light-dark(#ffffff, #2b3035)",
+    "--bg-color-3": "light-dark(#fbfbfb, #22262a)",
+    "--bg-color-4": "light-dark(#F6F8FC, #22262a)",
+    // "--my-gradient":
+    //   "linear-gradient(light-dark(#63bff005, hsl(248deg 45% 16%)), light-dark(#63bff040, hsl(240, 44%, 6%)))",
     // "--my-gradient":
     //   "linear-gradient(light-dark(#63bff005, hsl(248deg 45% 16%)), light-dark(#343A40, #0B0B13))",
-    "--text-color": "light-dark(#07124d, #f2e4e6)",
+    "--background-color": "light-dark(#FFFFFF, #343A40)",
+    "--text-color": "light-dark(#606b76, #D8DEE9)",
     "--text-color-disabled": "light-dark(#999999, #bbbbbb)",
     "--text-color-placeholder": "light-dark(#999999, #bbbbbb)",
-    "--accent-color-1": "light-dark(#dc5a15, #f493a4)",
-    "--accent-color-2": "light-dark(#f36500, #d7556c)",
-    "--accent-color-2-hover": "light-dark(#ff6b00, #ed5e77)",
-    "--accent-color-3": "light-dark(#09415e, #333)",
+    "--accent-color-1": "light-dark(#bdcbe9, #9ad0f3)",
+    "--accent-color-2": "light-dark(#253c6f, #9ad0f3)",
+    "--accent-color-2-hover": "light-dark(#343A40, #75bceb)",
+    "--accent-color-3": "light-dark(#ccd7ee, #9ad0f3)",
   },
 
   blue: {

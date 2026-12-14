@@ -31,6 +31,7 @@
 html,
 body {
   background-image: var(--my-gradient);
+  background-color: var(--background-color);
   padding: 0;
   margin: 0;
   /* * Per Chris Coyier - see box sizing declaration above */
@@ -760,7 +761,7 @@ button.otp-button:focus {
 .form-widget .button:hover {
   /* background-color: #2a2a2a; */
   /* background-color: #0c0828; */
-  /* background-color: var(--bg-color-4); */
+  background-color: var(--bg-color-4);
 }
 
 .form-widget .button>.loader {
@@ -1119,8 +1120,14 @@ button.otp-button:focus {
   background-color: var(--radio-color);
 }
 
-.theme-color-picker__colors input[type="radio"][value="light-dark"] {
+/* .theme-color-picker__colors input[type="radio"][value="light-dark"] {
   --radio-color: #666363;
+} */
+
+/* TODO: Change light to white once background color is updated */
+/* ? Possible colors: #FFFFFF #f5f7fa # f5f7fa50 #F6F8FC #F6F8FC05 */
+.theme-color-picker__colors input[type="radio"][value="light-dark"] {
+  --radio-color: light-dark(#e7edf7, #000000);
 }
 
 .theme-color-picker__colors input[type="radio"][value="blue"] {
