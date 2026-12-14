@@ -638,12 +638,14 @@ body:has(div.auth-container) {
 
 .auth-container input:hover {
   outline: none;
-  border-color: light-dark(#1780c6, #9ad0f3);
+  background-color: light-dark(#FFFFFF, #22262a);
+  border-color: light-dark(#1780c6, #75bceb);
 }
 
 .auth-container input:focus {
   outline: none;
-  border-color: light-dark(#1780c6, #9ad0f3);
+  background-color: light-dark(#FFFFFF, #22262a);
+  border-color: light-dark(#1780c6, #75bceb);
 }
 
 .auth-container input::placeholder {
@@ -676,10 +678,10 @@ button.auth-button:hover,
 button.otp-button:hover {
   /* background-color: #f2e4e6; */
   /* background-color: #0c0828; */
-  background-color: light-dark(#FFFFFF, #2b3035);
+  background-color: light-dark(#FFFFFF, #22262a);
   /* color: #f493a4; */
   color: light-dark(#1780c6, #9ad0f3);
-  border-color: light-dark(#1780c6, #9ad0f3);
+  border-color: light-dark(#1780c6, #75bceb);
   /* background-color: #f493a4; */
   /* background-color: #f2e4e6; */
   /* color: #0c0828; */
@@ -688,7 +690,8 @@ button.otp-button:hover {
 button.auth-button:focus,
 button.otp-button:focus {
   outline: none;
-  border-color: light-dark(#1780c6, #9ad0f3);
+  background-color: light-dark(#FFFFFF, #22262a);
+  border-color: light-dark(#1780c6, #75bceb);
 }
 
 .auth-container .about-container {
