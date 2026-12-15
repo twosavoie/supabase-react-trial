@@ -10,7 +10,7 @@
   box-sizing: inherit;
   /* * Respect user's color scheme preference. Use light-dark to implement */
   /* * Removed - in Theme component */
-  /* color-scheme: light dark; */
+  color-scheme: light dark;
   /* * End Global and reset styles */
 
   /* * GlobalCSS variables not part of theming. See Theme.jsx component for theme colors */
