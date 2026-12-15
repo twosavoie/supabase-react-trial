@@ -18,7 +18,7 @@ const Dialog = forwardRef(({ children, toggleDialog }, ref) => {
     >
       <div className="dialog-content">
         {children}
-        <button className="button" onClick={toggleDialog}>
+        <button className="button block" onClick={toggleDialog}>
           Close
         </button>
       </div>

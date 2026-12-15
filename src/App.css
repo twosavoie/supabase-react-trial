@@ -10,7 +10,7 @@
   box-sizing: inherit;
   /* * Respect user's color scheme preference. Use light-dark to implement */
   /* * Removed - in Theme component */
-  color-scheme: light dark;
+  /* color-scheme: light dark; */
   /* * End Global and reset styles */
 
   /* * GlobalCSS variables not part of theming. See Theme.jsx component for theme colors */
@@ -66,6 +66,11 @@ div#root {
   padding-top: 50px;
   flex-direction: column;
   align-items: center;
+}
+
+/* ? Like this size? */
+h2 {
+  font-size: 1.2rem;
 }
 
 button {
@@ -591,6 +596,15 @@ button.primary,
   border-radius: var(--border-radius);
   padding: 20px;
   /* width: 45%; */
+}
+
+.about-container h1 {
+  font-size: 1.5rem;
+}
+
+.about-container h2 {
+  margin-top: 20px;
+  font-size: 1.2rem;
 }
 
 .about-container p {
@@ -1126,8 +1140,13 @@ button.otp-button:focus {
 
 /* TODO: Change light to white once background color is updated */
 /* ? Possible colors: #FFFFFF #f5f7fa # f5f7fa50 #F6F8FC #F6F8FC05 #fafaf8 */
+/* * used light dark but was changing based on last chosen theme color rather than user's preference so I went with a middle gray. May change back. */
+/* .theme-color-picker__colors input[type="radio"][value="light-dark"] {
+  --radio-color: #a7b0b8;
+} */
+
 .theme-color-picker__colors input[type="radio"][value="light-dark"] {
-  --radio-color: light-dark(#e7edf7, #000000);
+  --radio-color: light-dark(#d8e2f2, #4e5760);
 }
 
 .theme-color-picker__colors input[type="radio"][value="blue"] {

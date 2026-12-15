@@ -47,7 +47,7 @@ export const themeValues = {
   },
 
   blue: {
-    // "color-scheme": "light",
+    "color-scheme": "light",
     "--bg-color-1": "#ffffff",
     "--bg-color-2": "#ffffff",
     "--bg-color-3": "#bce4f9",
@@ -63,7 +63,7 @@ export const themeValues = {
   },
 
   pink: {
-    // "color-scheme": "light",
+    "color-scheme": "light",
     "--bg-color-1": "#ffffff",
     "--bg-color-2": "#ffffff",
     "--bg-color-3": "#fcf6fb",
@@ -80,7 +80,7 @@ export const themeValues = {
 
   // TODO: Update names for themes
   neutral: {
-    // "color-scheme": "light",
+    "color-scheme": "light",
     "--bg-color-1": "#ffffff",
     "--bg-color-2": "#ffffff",
     "--bg-color-3": "#ffffff",
@@ -96,7 +96,7 @@ export const themeValues = {
   },
 
   green: {
-    // "color-scheme": "light",
+    "color-scheme": "light",
     "--bg-color-1": "#ffffff",
     "--bg-color-2": "#ffffff",
     "--bg-color-3": "#ffffff",
@@ -112,7 +112,7 @@ export const themeValues = {
   },
 
   dark: {
-    // "color-scheme": "dark",
+    "color-scheme": "dark",
     "--bg-color-1": "#15122f",
     "--bg-color-2": "#0c0828",
     "--bg-color-3": "#0c0828",
