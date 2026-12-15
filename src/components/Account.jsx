@@ -61,7 +61,7 @@ export default function Account({ session }) {
 
   return (
     <div className="account-form-widget">
-      <h1>Account</h1>
+      <h2>Account</h2>
       <p>Completing this form is totally optional. You do you! 🙂</p>
       <form onSubmit={updateProfile} className="form-widget form-layout">
         <div className="account-form-widget-elements">

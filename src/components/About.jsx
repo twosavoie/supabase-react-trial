@@ -2,10 +2,10 @@
 export default function About() {
   return (
     <div className="about-container">
-      <h1>
+      <h2>
         <span className="app-title">Pebli</span> is a new approach to habit
         tracking
-      </h1>
+      </h2>
       <p>
         Designed for busy adults who need a habit tracker that can keep up with
         their lives. <span className="app-title">Pebli</span> doesn't overwhelm
@@ -34,9 +34,9 @@ export default function About() {
         </li>
         <li>Edit the goal to update its details or progress.</li>
       </ul> */}
-      <h2>
+      <h3>
         Why <span className="app-title">Pebli</span> is Different
-      </h2>
+      </h3>
       <p>
         Streak tracking apps and static{" "}
         <span className="no-break">to-do lists</span> never worked for me. I
@@ -107,9 +107,9 @@ export default function About() {
         will automatically move to the Active list when the date is reached.
       </p>
       {/* </div> */}
-      <h2>
+      <h3>
         Why the Name <span className="app-title">Pebli</span>?
-      </h2>
+      </h3>
       <p>
         When I was little, I loved collecting small found objects like pretty
         pebbles and shells. Each one felt like a tiny treasure.
