@@ -82,7 +82,10 @@ button:hover {
   text-decoration-color: inherit;
 }
 
-input::placeholder {
+input::placeholder,
+input#defer-date,
+input#due-date {
+  color: var(--text-color-placeholder);
   opacity: 1;
 }
 
@@ -197,6 +200,7 @@ header p {
 }
 
 .defer-input-label input[type="checkbox"]:hover,
+label.defer-input-label:hover,
 .edit-defer-input-label input[type="checkbox"]:hover {
   accent-color: var(--accent-color-2-hover);
   cursor: pointer;
@@ -356,7 +360,8 @@ h2.completed-todos-header {
   accent-color: var(--accent-color-2);
 }
 
-.todo_items_left input[type="checkbox"]:hover {
+.todo_items_left input[type="checkbox"]:hover,
+.todo_items_left label:hover {
   accent-color: var(--accent-color-2-hover);
   cursor: pointer;
 }
@@ -759,15 +764,10 @@ button.otp-button:focus {
   margin: 10px 0 10px 0;
 }
 
-/* TODO: Remove commented out duplicate styles */
 .form-widget>.button {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* border: none; */
-  /* background-color: #444444; */
-  /* background-color: #0c0828; */
-  /* background-color: var(--bg-color-3); */
   text-transform: none !important;
   transition: all 0.2s ease;
 }

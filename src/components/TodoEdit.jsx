@@ -169,7 +169,7 @@ export default function TodoEdit({ item, setTodos, fetchTodos, onClose }) {
             />
           </label>
           <label htmlFor="defer" className="edit-defer-input-label">
-            Defer to-do:
+            Add to your wait list?
             <input
               type="checkbox"
               id="defer"
@@ -180,7 +180,7 @@ export default function TodoEdit({ item, setTodos, fetchTodos, onClose }) {
           </label>
 
           <label htmlFor="defer-date" className="edit-defer-date-input-label">
-            Defer date:
+            Date to add to list:
             <input
               type="date"
               id="defer-date"
@@ -190,7 +190,9 @@ export default function TodoEdit({ item, setTodos, fetchTodos, onClose }) {
             />
           </label>
           {/* <div className="submit-edit-button"> */}
-          <button type="submit">Update Todo</button>
+          <button className="block" type="submit">
+            Update Todo
+          </button>
           {/* </div> */}
         </form>
       </div>

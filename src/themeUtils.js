@@ -46,6 +46,7 @@ export const themeValues = {
     "--accent-color-3": "light-dark(#cad6ed, #9ad0f3)",
   },
 
+  // TODO: Create light-dark themes for all other themes
   blue: {
     "color-scheme": "light",
     "--bg-color-1": "#ffffff",

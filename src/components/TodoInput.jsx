@@ -97,27 +97,6 @@ function TodoInput({ fetchTodos, session }) {
             onChange={(event) => setTodo_name(event.target.value)}
           />
         </label>
-        {/* <label htmlFor="defer" className="defer-input-label">
-          Defer:
-          <input
-            type="checkbox"
-            id="defer"
-            name="defer"
-            checked={defer}
-            onChange={(event) => setDefer(event.target.checked)}
-          />
-        </label>
-
-        <label htmlFor="defer-date" className="defer-date-input-label">
-          Defer until:
-          <input
-            type="date"
-            id="defer-date"
-            name="defer-date"
-            value={deferDate}
-            onChange={(event) => setDeferDate(event.target.value)}
-          />
-        </label> */}
         <label htmlFor="goal" className="count-input-label">
           What&apos;s your goal?
           <input
