@@ -1,5 +1,5 @@
 import "./App.css";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { supabase } from "./supabaseClient";
 import ThemeProvider from "./ThemeProvider";
 import Auth from "./Auth";
@@ -8,10 +8,14 @@ import Footer from "./components/Footer";
 import TodoInput from "./components/TodoInput.jsx";
 import TodoList from "./components/TodoList.jsx";
 import Theme from "./components/Theme.jsx";
+import { getProfile } from "./profileService.js";
 
 function App() {
   const [session, setSession] = useState(undefined);
   const [todos, setTodos] = useState([]);
+  const [profile, setProfile] = useState(null);
+  const profileRequest = useRef(null);
+  const userId = session?.user?.id;
 
   useEffect(() => {
     let ignore = false;
@@ -75,6 +79,32 @@ function App() {
     );
     setTodos(data.map((item) => updatedTodosById.get(item.id) ?? item));
   }, [session]); // Only re-create if session changes
+  useEffect(() => {
+    if (!userId) return;
+    let ignore = false;
+    const request = { userId, updated: false };
+    profileRequest.current = request;
+
+    getProfile(userId, "motivation").then(({ data, error }) => {
+      if (ignore) return;
+      if (error) {
+        console.error("Error fetching profile:", error);
+      } else if (!request.updated) {
+        setProfile({ userId, motivation: data?.motivation });
+      }
+    });
+
+    return () => {
+      ignore = true;
+      if (profileRequest.current === request) profileRequest.current = null;
+    };
+  }, [userId]);
+
+  function handleMotivationChange(motivation) {
+    if (profileRequest.current?.userId !== userId) return;
+    profileRequest.current.updated = true;
+    setProfile({ userId, motivation });
+  }
 
   if (session === undefined) {
     return (
@@ -98,7 +128,9 @@ function App() {
               setTodos={setTodos}
               fetchTodos={fetchTodos}
             />
-            {/* TODO: Add motivation here             */}
+            {profile?.userId === userId && profile.motivation && (
+              <p className="motivation-stmt">{profile.motivation}</p>
+            )}
             <TodoList
               todos={todos}
               setTodos={setTodos}
@@ -108,7 +140,11 @@ function App() {
             <form className="theme-form">
               <Theme />
             </form>
-            <Footer key={session.user.id} session={session} />
+            <Footer
+              key={session.user.id}
+              session={session}
+              onMotivationChange={handleMotivationChange}
+            />
           </div>
         )}
       </div>

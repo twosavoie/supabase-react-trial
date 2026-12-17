@@ -5,12 +5,13 @@ import About from "./About";
 import PropTypes from "prop-types";
 import Dialog from "./Dialog";
 
-export default function Footer({ session }) {
+export default function Footer({ session, onMotivationChange }) {
   const [dialogContent, setDialogContent] = useState(null);
   const dialogRef = useRef(null);
 
   Footer.propTypes = {
     session: PropTypes.object.isRequired,
+    onMotivationChange: PropTypes.func.isRequired,
   };
 
   function toggleDialog() {
@@ -29,7 +30,11 @@ export default function Footer({ session }) {
           className="button"
           onClick={() => {
             setDialogContent(
-              <Account key={session.user.id} session={session} />,
+              <Account
+                key={session.user.id}
+                session={session}
+                onMotivationChange={onMotivationChange}
+              />,
             );
             toggleDialog();
           }}

@@ -5,7 +5,7 @@ import { getProfile, saveProfile } from "../profileService";
 import PropTypes from "prop-types";
 import Theme from "./Theme.jsx";
 
-export default function Account({ session }) {
+export default function Account({ session, onMotivationChange }) {
   const [loading, setLoading] = useState(true);
   const [username, setUsername] = useState(null);
   const [motivation, setMotivation] = useState(null);
@@ -54,6 +54,7 @@ export default function Account({ session }) {
     if (error) {
       alert(error.message);
     } else {
+      onMotivationChange(motivation);
       // setAvatarUrl(avatarUrl);
     }
     setLoading(false);
@@ -120,4 +121,5 @@ export default function Account({ session }) {
 
 Account.propTypes = {
   session: PropTypes.object.isRequired,
+  onMotivationChange: PropTypes.func.isRequired,
 };
