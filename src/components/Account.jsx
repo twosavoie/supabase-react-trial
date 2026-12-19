@@ -4,8 +4,10 @@ import { getProfile, saveProfile } from "../profileService";
 // import Avatar from "./Avatar";
 import PropTypes from "prop-types";
 import Theme from "./Theme.jsx";
+import { useMotivationContext } from "../MotivationContext";
 
-export default function Account({ session, onMotivationChange }) {
+export default function Account({ session }) {
+  const { updateMotivation } = useMotivationContext();
   const [loading, setLoading] = useState(true);
   const [username, setUsername] = useState(null);
   const [motivation, setMotivation] = useState(null);
@@ -54,7 +56,7 @@ export default function Account({ session, onMotivationChange }) {
     if (error) {
       alert(error.message);
     } else {
-      onMotivationChange(motivation);
+      updateMotivation(motivation);
       // setAvatarUrl(avatarUrl);
     }
     setLoading(false);
@@ -121,5 +123,4 @@ export default function Account({ session, onMotivationChange }) {
 
 Account.propTypes = {
   session: PropTypes.object.isRequired,
-  onMotivationChange: PropTypes.func.isRequired,
 };

@@ -152,6 +152,11 @@ header p {
   column-gap: 1rem;
 }
 
+/* ? Add margin or increase gap to 60px +/-. If so, remove margin-bottom (and maybe top) from .todo-list */
+.todo-input {
+  margin-bottom: 27px;
+}
+
 .todo-input .todo-input-label {
   width: 100%;
   font-size: 1rem;
@@ -270,6 +275,21 @@ button.input-submit-button {
   padding-top: 12px;
 }
 
+/* ? Keep this margin or increase gap? See above */
+/* * Motivation */
+.motivation-container {
+  width: 90%;
+  display: flex;
+  /* margin: 10px 0; */
+}
+
+.motivation-stmt {
+  font-size: 1.2rem;
+  /* font-weight: 400; */
+  color: var(--text-color);
+  font-style: italic;
+}
+
 /* * Todo list */
 h2.active-todos-header,
 h2.deferred-todos-header,
@@ -288,9 +308,9 @@ h2.completed-todos-header {
   align-items: center;
   align-content: center;
   align-self: center;
-  margin-top: 17px;
-  margin-bottom: 27px;
-  gap: 27px;
+  margin-top: 16px;
+  margin-bottom: 24px;
+  gap: 24px;
 }
 
 .todo_item {
@@ -940,6 +960,11 @@ button.otp-button:focus {
     text-align: left;
   }
 
+  /* * Motivation */
+  .motivation-container {
+    width: 75%;
+  }
+
   /* * Forms */
   .todo-input .count-input-label,
   .date-input-label {
@@ -1062,6 +1087,7 @@ button.otp-button:focus {
     width: 50%;
   }
 
+  /* * Header */
   header {
     flex-flow: nowrap;
     width: 50%;
@@ -1076,7 +1102,13 @@ button.otp-button:focus {
     text-align: left;
   }
 
+  /* * Todo input */
   .todo-input {
+    width: 50%;
+  }
+
+  /* * Motivation */
+  .motivation-container {
     width: 50%;
   }
 
