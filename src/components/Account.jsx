@@ -4,8 +4,10 @@ import { getProfile, saveProfile } from "../profileService";
 // import Avatar from "./Avatar";
 import PropTypes from "prop-types";
 import Theme from "./Theme.jsx";
+import { useMotivationContext } from "../MotivationContext";
 
 export default function Account({ session }) {
+  const { updateMotivation } = useMotivationContext();
   const [loading, setLoading] = useState(true);
   const [username, setUsername] = useState(null);
   const [motivation, setMotivation] = useState(null);
@@ -54,6 +56,7 @@ export default function Account({ session }) {
     if (error) {
       alert(error.message);
     } else {
+      updateMotivation(motivation);
       // setAvatarUrl(avatarUrl);
     }
     setLoading(false);
@@ -84,7 +87,7 @@ export default function Account({ session }) {
             id="motivation"
             type="text"
             value={motivation || ""}
-            maxLength="100"
+            // maxLength="100"
             onChange={(e) => setMotivation(e.target.value)}
           />
         </div>

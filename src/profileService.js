@@ -9,6 +9,7 @@ export async function getProfile(userId, columns = DEFAULT_COLUMNS) {
     .select(columns)
     .eq("id", userId)
     .maybeSingle(); // .single() raises an error when no row exists yet
+  // console.log("getProfile result:", { data, error });
   return { data, error };
 }
 

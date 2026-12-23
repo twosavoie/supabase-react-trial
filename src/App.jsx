@@ -2,11 +2,13 @@ import "./App.css";
 import { useState, useEffect, useCallback } from "react";
 import { supabase } from "./supabaseClient";
 import ThemeProvider from "./ThemeProvider";
+import MotivationProvider from "./MotivationProvider";
 import Auth from "./Auth";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import TodoInput from "./components/TodoInput.jsx";
 import TodoList from "./components/TodoList.jsx";
+import Motivation from "./components/Motivation.jsx";
 import Theme from "./components/Theme.jsx";
 
 function App() {
@@ -75,7 +77,6 @@ function App() {
     );
     setTodos(data.map((item) => updatedTodosById.get(item.id) ?? item));
   }, [session]); // Only re-create if session changes
-
   if (session === undefined) {
     return (
       <div className="container loading-screen" aria-busy="true">
@@ -90,26 +91,29 @@ function App() {
         {!session ? (
           <Auth />
         ) : (
-          <div className="app-ui">
-            <Header />
-            <TodoInput
-              session={session}
-              todos={todos}
-              setTodos={setTodos}
-              fetchTodos={fetchTodos}
-            />
-            {/* TODO: Add motivation here             */}
-            <TodoList
-              todos={todos}
-              setTodos={setTodos}
-              fetchTodos={fetchTodos}
-              session={session}
-            />
-            <form className="theme-form">
-              <Theme />
-            </form>
-            <Footer key={session.user.id} session={session} />
-          </div>
+          <MotivationProvider key={session.user.id} userId={session.user.id}>
+            <div className="app-ui">
+              <Header />
+              <Motivation />
+              <TodoInput
+                session={session}
+                todos={todos}
+                setTodos={setTodos}
+                fetchTodos={fetchTodos}
+              />
+              {/* <Motivation /> */}
+              <TodoList
+                todos={todos}
+                setTodos={setTodos}
+                fetchTodos={fetchTodos}
+                session={session}
+              />
+              <form className="theme-form">
+                <Theme />
+              </form>
+              <Footer key={session.user.id} session={session} />
+            </div>
+          </MotivationProvider>
         )}
       </div>
     </ThemeProvider>
