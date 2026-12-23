@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { getProfile, saveProfile } from "./profileService";
 import {
   DEFAULT_THEME,
@@ -47,13 +47,16 @@ export function useTheme(session) {
     applyTheme(theme);
   }, [theme]);
 
-  async function updateTheme(newTheme) {
-    setTheme(newTheme);
-    if (!userId) return;
+  const updateTheme = useCallback(
+    async (newTheme) => {
+      setTheme(newTheme);
+      if (!userId) return;
 
-    const { error } = await saveProfile(userId, { theme: newTheme });
-    if (error) alert(error.message);
-  }
+      const { error } = await saveProfile(userId, { theme: newTheme });
+      if (error) alert(error.message);
+    },
+    [userId],
+  );
 
   return [theme, updateTheme];
 }

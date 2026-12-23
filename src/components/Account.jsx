@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "../supabaseClient";
 import { getProfile, saveProfile } from "../profileService";
+import { useProfile } from "../ProfileContext";
 // import Avatar from "./Avatar";
 import PropTypes from "prop-types";
 import Theme from "./Theme.jsx";
@@ -10,6 +11,9 @@ export default function Account({ session }) {
   const [username, setUsername] = useState(null);
   const [motivation, setMotivation] = useState(null);
   // const [avatar_url, setAvatarUrl] = useState(null);
+  const { setMotivation: setSharedMotivation } = useProfile();
+
+  const userId = session.user.id;
 
   useEffect(() => {
     let ignore = false;
@@ -18,7 +22,7 @@ export default function Account({ session }) {
       setLoading(true);
 
       const { data, error } = await getProfile(
-        session.user.id,
+        userId,
         "username, motivation, avatar_url",
       );
 
@@ -39,13 +43,13 @@ export default function Account({ session }) {
     return () => {
       ignore = true;
     };
-  }, [session]);
+  }, [userId]);
 
   async function updateProfile(event, avatarUrl) {
     event.preventDefault();
     setLoading(true);
 
-    const { error } = await saveProfile(session.user.id, {
+    const { error } = await saveProfile(userId, {
       username,
       motivation,
       avatar_url: avatarUrl,
@@ -54,6 +58,8 @@ export default function Account({ session }) {
     if (error) {
       alert(error.message);
     } else {
+      // Only update the shared value once Supabase confirms the save
+      setSharedMotivation(motivation ?? "");
       // setAvatarUrl(avatarUrl);
     }
     setLoading(false);

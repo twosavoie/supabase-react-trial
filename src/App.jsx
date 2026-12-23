@@ -2,12 +2,14 @@ import "./App.css";
 import { useState, useEffect, useCallback } from "react";
 import { supabase } from "./supabaseClient";
 import ThemeProvider from "./ThemeProvider";
+import ProfileProvider from "./ProfileProvider";
 import Auth from "./Auth";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import TodoInput from "./components/TodoInput.jsx";
 import TodoList from "./components/TodoList.jsx";
 import Theme from "./components/Theme.jsx";
+import Motivation from "./components/Motivation.jsx";
 
 function App() {
   const [session, setSession] = useState(undefined);
@@ -86,32 +88,35 @@ function App() {
 
   return (
     <ThemeProvider session={session}>
-      <div className="container">
-        {!session ? (
-          <Auth />
-        ) : (
-          <div className="app-ui">
-            <Header />
-            <TodoInput
-              session={session}
-              todos={todos}
-              setTodos={setTodos}
-              fetchTodos={fetchTodos}
-            />
-            {/* TODO: Add motivation here             */}
-            <TodoList
-              todos={todos}
-              setTodos={setTodos}
-              fetchTodos={fetchTodos}
-              session={session}
-            />
-            <form className="theme-form">
-              <Theme />
-            </form>
-            <Footer key={session.user.id} session={session} />
-          </div>
-        )}
-      </div>
+      <ProfileProvider session={session}>
+        <div className="container">
+          {!session ? (
+            <Auth />
+          ) : (
+            <div className="app-ui">
+              <Header />
+              <Motivation />
+              <TodoInput
+                session={session}
+                todos={todos}
+                setTodos={setTodos}
+                fetchTodos={fetchTodos}
+              />
+              {/* <Motivation /> */}
+              <TodoList
+                todos={todos}
+                setTodos={setTodos}
+                fetchTodos={fetchTodos}
+                session={session}
+              />
+              <form className="theme-form">
+                <Theme />
+              </form>
+              <Footer key={session.user.id} session={session} />
+            </div>
+          )}
+        </div>
+      </ProfileProvider>
     </ThemeProvider>
   );
 }

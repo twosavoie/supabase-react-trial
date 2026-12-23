@@ -10,7 +10,7 @@ TodoList.propTypes = {
 };
 
 function TodoList({ todos, setTodos, fetchTodos }) {
-  console.log("TodoList todos:", todos);
+  // console.log("TodoList todos:", todos);
   // ? Need a useEffect to pull motivation? Email is already available in the session object. Maybe move getProfile logic here from Account.jsx? Maybe make a new component to get profile info? Or maybe a whole new motivation component?
   // console.log("Email in TodoList.jsx:", session.user.email);
   // console.log("Motivation in TodoList.jsx:", session.user.motivation);
