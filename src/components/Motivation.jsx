@@ -2,11 +2,16 @@ import { useMotivationContext } from "../MotivationContext";
 
 export default function Motivation() {
   const { motivation } = useMotivationContext();
+  const text = motivation?.trim();
+
+  if (!text) return null;
 
   return (
-    motivation && (
+    text && (
       <div className="motivation-container">
-        <p className="motivation-stmt">{motivation}</p>
+        <p className="motivation-stmt" role="note">
+          {text}
+        </p>
       </div>
     )
   );
