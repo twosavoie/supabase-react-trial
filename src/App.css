@@ -284,10 +284,10 @@ button.input-submit-button {
 }
 
 .motivation-stmt {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   /* font-weight: 400; */
   color: var(--text-color);
-  font-style: italic;
+  /* font-style: italic; */
 }
 
 /* * Todo list */

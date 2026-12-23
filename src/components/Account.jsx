@@ -87,7 +87,7 @@ export default function Account({ session }) {
             id="motivation"
             type="text"
             value={motivation || ""}
-            maxLength="100"
+            // maxLength="100"
             onChange={(e) => setMotivation(e.target.value)}
           />
         </div>
