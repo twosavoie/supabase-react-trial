@@ -281,6 +281,10 @@ button.input-submit-button {
   width: 90%;
   display: flex;
   /* margin: 10px 0; */
+  padding: 10px;
+  border: var(--narrow-border) var(--accent-color-1);
+  border-radius: var(--border-radius);
+  background-color: var(--bg-color-2);
 }
 
 .motivation-stmt {
@@ -522,7 +526,7 @@ button.primary,
 
 /* * Widgets */
 .card {
-  border: var(--narrow-border) var(--accent-color-3);
+  border: var(--narrow-border) var(--accent-color-4);
   border-radius: var(--border-radius);
   display: flex;
   align-items: center;

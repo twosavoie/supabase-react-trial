@@ -44,6 +44,7 @@ export const themeValues = {
     "--accent-color-2": "light-dark(#243c6d, #9ad0f3)",
     "--accent-color-2-hover": "light-dark(#162441, #75bceb)",
     "--accent-color-3": "light-dark(#cad6ed, #9ad0f3)",
+    "--accent-color-4": "light-dark(#cad6ed, #9ad0f3)",
   },
 
   // TODO: Create light-dark themes for all other themes
@@ -61,6 +62,7 @@ export const themeValues = {
     "--accent-color-2": "#f36500",
     "--accent-color-2-hover": "#ff6b00",
     "--accent-color-3": "#09415e",
+    "--accent-color-4": "#09415e",
   },
 
   pink: {
@@ -77,6 +79,7 @@ export const themeValues = {
     "--accent-color-2": "#0d4d78",
     "--accent-color-2-hover": "#1780c6",
     "--accent-color-3": "#0d4d78",
+    "--accent-color-4": "#0d4d78",
   },
 
   // TODO: Update names for themes
@@ -94,6 +97,7 @@ export const themeValues = {
     "--accent-color-2": "#ac321f",
     "--accent-color-2-hover": "#862718",
     "--accent-color-3": "#e3a221",
+    "--accent-color-4": "#e3a221",
   },
 
   green: {
@@ -110,6 +114,7 @@ export const themeValues = {
     "--accent-color-2": "#ef517b",
     "--accent-color-2-hover": "#f487a4",
     "--accent-color-3": "#ffea00",
+    "--accent-color-4": "#ef517b",
   },
 
   dark: {
@@ -126,6 +131,7 @@ export const themeValues = {
     "--accent-color-2": "#d7556c",
     "--accent-color-2-hover": "#ed5e77",
     "--accent-color-3": "#333",
+    "--accent-color-4": "#333",
   },
 };
 
