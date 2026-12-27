@@ -43,8 +43,8 @@ export const themeValues = {
     "--accent-color-1": "light-dark(#bbcae8, #9ad0f3)",
     "--accent-color-2": "light-dark(#243c6d, #9ad0f3)",
     "--accent-color-2-hover": "light-dark(#162441, #75bceb)",
-    "--accent-color-3": "light-dark(#cad6ed, #9ad0f3)",
-    "--accent-color-4": "light-dark(#cad6ed, #9ad0f3)",
+    "--accent-color-3": "light-dark(#d3d7db, #1a1d20)",
+    "--accent-color-4": "light-dark(#adbfe3, #9ad0f3)",
   },
 
   // TODO: Create light-dark themes for all other themes
@@ -96,7 +96,7 @@ export const themeValues = {
     "--accent-color-1": "#767e2a",
     "--accent-color-2": "#ac321f",
     "--accent-color-2-hover": "#862718",
-    "--accent-color-3": "#e3a221",
+    "--accent-color-3": "#06213e",
     "--accent-color-4": "#e3a221",
   },
 
@@ -105,7 +105,7 @@ export const themeValues = {
     "--bg-color-1": "#ffffff",
     "--bg-color-2": "#ffffff",
     "--bg-color-3": "#ffffff",
-    "--bg-color-4": "#dff3df",
+    "--bg-color-4": "#e4fce4",
     "--my-gradient": "linear-gradient(#f6fef6, #90ed8a)",
     "--text-color": "#082506",
     "--text-color-disabled": "#999999",
@@ -113,7 +113,7 @@ export const themeValues = {
     "--accent-color-1": "#ffea00",
     "--accent-color-2": "#ef517b",
     "--accent-color-2-hover": "#f487a4",
-    "--accent-color-3": "#ffea00",
+    "--accent-color-3": "#082506",
     "--accent-color-4": "#ef517b",
   },
 
