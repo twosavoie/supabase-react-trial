@@ -50,7 +50,7 @@ function TodoList({ todos, setTodos, fetchTodos }) {
             />
           ))}
       </ol>
-      <h2 className="completed-todos-header">Completed To-dos:</h2>
+      <h2 className="completed-todos-header">Completed or Archived To-dos:</h2>
       <ol className="todo_list">
         {todos
           .filter((item) => item.completed)

@@ -112,7 +112,7 @@ export default function TodoEdit({ item, setTodos, fetchTodos, onClose }) {
       <div className="edit-todo-input">
         <form className="todo-edit-form" onSubmit={handleSubmit}>
           <label htmlFor="todo_name" className="edit-todo-input-label">
-            Click here to update todo:
+            Click here to update your to-do:
             <input
               ref={inputRef}
               type="text"
@@ -191,7 +191,7 @@ export default function TodoEdit({ item, setTodos, fetchTodos, onClose }) {
           </label>
           {/* <div className="submit-edit-button"> */}
           <button className="block" type="submit">
-            Update Todo
+            Update To-do
           </button>
           {/* </div> */}
         </form>

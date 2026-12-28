@@ -110,11 +110,13 @@ export const themeValues = {
     "--text-color": "#082506",
     "--text-color-disabled": "#999999",
     "--text-color-placeholder": "#999999",
-    "--accent-color-1": "#ffea00",
+    // "--accent-color-1": "#ffea00",
+    "--accent-color-1": "#f487a4",
     "--accent-color-2": "#ef517b",
     "--accent-color-2-hover": "#f487a4",
     "--accent-color-3": "#082506",
-    "--accent-color-4": "#ef517b",
+    // "--accent-color-4": "#ef517b",
+    "--accent-color-4": "#ffea00",
   },
 
   dark: {

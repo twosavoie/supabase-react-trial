@@ -85,9 +85,10 @@ function TodoInput({ fetchTodos, session }) {
 
   return (
     <div className="todo-input">
+      <h2 className="todo-input-heading">Add to your list:</h2>
       <form onSubmit={handleSubmit} className="input-form-layout">
         <label htmlFor="todo_name" className="todo-input-label">
-          Click here to add to your list:
+          Click here to add your item:
           <input
             type="text"
             value={todo_name}
